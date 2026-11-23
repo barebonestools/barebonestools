@@ -1,0 +1,3 @@
+rebase with git rebase -i 2ae94de5f0d4e213dee3067696ca1553a7ffc571^ when no more changes
+change pick to reword in editor that opens
+then git push --force-with-lease origin main
