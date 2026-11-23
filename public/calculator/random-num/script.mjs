@@ -1,28 +1,36 @@
 import util from "../../_files_/util.mjs"
-const result=document.getElementById("result")
-const capybara = document.getElementById("capy")
-const bigbutt = document.getElementById("bigbutt")
-const intrig=document.getElementById("intrig")
-const inhel=document.getElementById("inhel")
-intrig.addEventListener("click",()=>{
-    inhel.showModal()
+const result = document.getElementById("result")
+const copyButton = document.getElementById("capy")
+const mainButton = document.getElementById("main-button")
+const helpOpener = document.getElementById("help-dialog-opener")
+const helpDialog= document.getElementById("help-dialog")
+helpOpener.addEventListener("click",(event)=>{
+    event.preventDefault()
+    helpDialog.showModal()
 })
-capybara.addEventListener("click",capyToBoard)
-document.getElementById("bigbutt").addEventListener("click",clickButt)
+const helpOpenerWithFeedback = document.getElementById("help-dialog-opener-with-contact")
+const contactHeading = document.getElementById("contact-heading")
+helpOpenerWithFeedback.addEventListener("click",(event)=>{
+    event.preventDefault()
+    helpDialog.showModal()
+    contactHeading.scrollIntoView()
+})
+copyButton.addEventListener("click",copyToClipboard)
+document.getElementById("main-button").addEventListener("click",clickButt)
 let keydowntime
 let realpress=false
 window.addEventListener("keyup",(e)=>{
     if(realpress){
-        function removeWappy(){
-            bigbutt.classList.remove("wappoff")
+        function removeToggleOffClass(){
+            mainButton.classList.remove("toggle-off")
         }
         if (keydowntime==undefined) {
             return
         }else{
             if(e.timeStamp-keydowntime>400){
-                removeWappy()
+                removeToggleOffClass()
             }else{
-                setTimeout(removeWappy,400-(e.timeStamp-keydowntime))
+                setTimeout(removeToggleOffClass,400-(e.timeStamp-keydowntime))
             }
         }
     }
@@ -37,7 +45,7 @@ window.addEventListener("keydown",(e)=>{
         keydowntime = e.timeStamp
         realpress=true
         clickButt()
-        bigbutt.classList.add("wappoff")
+        mainButton.classList.add("toggle-off")
     }
 })
 
@@ -55,32 +63,32 @@ function clickButt(){
     console.log(thingy)
     result.innerText=thingy
     }
-    capybara.innerText = "Copy to clipboard"
+    copyButton.innerText = "Copy to clipboard"
 }
-function capyToBoard(){
+function copyToClipboard(){
     let copied
     if (thingy===undefined||thingy==="") {
-        capybara.innerText = "Nothing to copy!"
+        copyButton.innerText = "Nothing to copy!"
         copied = false
     }
     else{
         //navigator.clipboard.writeText(thingy)
         console.log(thingy)
-        capybara.innerText = "Copied!"
-        //capybara.classList.remove("wappon")
+        copyButton.innerText = "Copied!"
+        //copyButton.classList.remove("toggle-on")
         copied = true
     }
-    capybara.classList.add("wappoffy")
+    copyButton.classList.add("toggle-off")
     setTimeout(()=>{
         if(copied){
-            capybara.innerText = "Copy again"
+            copyButton.innerText = "Copy again"
         }else{
-            capybara.innerText = "Copy to clipboard"
+            copyButton.innerText = "Copy to clipboard"
         }
-        capybara.classList.add("fade")
-        capybara.classList.remove("wappoffy")
+        copyButton.classList.add("fade")
+        copyButton.classList.remove("toggle-off")
         setTimeout(()=>{
-            capybara.classList.remove("fade")
+            copyButton.classList.remove("fade")
         },1100)
     },1500)
 }
