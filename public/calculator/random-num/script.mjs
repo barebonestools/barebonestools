@@ -72,10 +72,10 @@ function copyToClipboard(){
         copied = false
     }
     else{
-        //navigator.clipboard.writeText(thingy)
+        navigator.clipboard.writeText(thingy)
         console.log(thingy)
         copyButton.innerText = "Copied!"
-        //copyButton.classList.remove("toggle-on")
+        // copyButton.classList.remove("toggle-on")
         copied = true
     }
     copyButton.classList.add("toggle-off")
