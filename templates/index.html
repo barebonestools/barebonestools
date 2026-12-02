@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+    <!--{{date}}-->
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{{name}}</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="icon" type="image/svg+xml" href="../../_files_/icons/x.svg">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:FILL@0..1&icon_names=close&display=block" rel="stylesheet">
+    </head>
+    <body>
+        <h1>{{name}}</h1>
+        <script src="script.mjs" defer type="module"></script>
+        <div class="navbar">
+            <a href="../../index.html" class="navlink">Home</a>
+            <span id="dot">&middot;</span>
+            <a href="#help-dialog" class="navlink" id="help-dialog-opener" tabindex="0">FAQ</a>
+            <span id="dot">&middot;</span>
+            <a href="#help-dialog" class="navlink" id="help-dialog-opener-with-contact" tabindex="0">Contact</a>
+        </div>
+        <dialog id="help-dialog" closedby="any">
+            <div class="help-dialog-top-container">
+            <h2 id="faq-heading" class="secthead">FAQ</h2>
+            <button class="dialog-close" type="button" commandfor="help-dialog" command="close" aria-label="Close">
+                <span class="material-symbols-rounded">close</span>
+            </button>
+            </div>
+            <h3>Question?</h3>
+            <p>answer!</p>
+            <h2 class="secthead" id="contact-heading">Contact</h2>
+            <a id="feedback-link" href="mailto:hi@barebonestools.anonaddy.me">Click here to send me an email!</a>
+            <p>Suggestions, problems, ideas (especially for this FAQ) and feedback are all welcome!</p>
+        </dialog>
+    </body>
+</html>

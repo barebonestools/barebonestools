@@ -1,0 +1,120 @@
+@font-face {
+  font-family: 'Fredoka';
+  font-style: normal;
+  font-weight: 300 700;
+  font-stretch: 100%;
+  src: url(../_files_/fredoka.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+* {
+    font-family: "Fredoka", sans-serif;
+}
+h1,h2,h3{
+    font-weight:500;
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: white;
+  position: relative;
+  padding-top:11vh;
+  box-sizing: border-box;
+  padding-bottom: 70px;
+}
+h1{
+  margin:auto;
+  text-align:center;
+}
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  /* Wireframe Grid */
+  background-image: 
+    linear-gradient(to right, rgb(203,203,203) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(203,203,203) 1px, transparent 1px);
+  background-size: 40px 40px;
+
+  /* Edge Fade Mask */
+  -webkit-mask-image: linear-gradient(to top, white , 80px, transparent 50%);
+  mask-image: linear-gradient(to top, white , 80px, transparent 50%);
+}
+.navbar{
+    font-size: small;
+    color: gray;
+    position:absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    backdrop-filter: blur(1px);
+    background-color: rgba(255, 255, 255, 0.28);
+    margin-bottom: 1.5rem;
+}
+.navlink{
+    cursor: pointer;
+    color: gray;
+    text-decoration: none;
+}
+.navlink:focus-visible{
+    text-decoration: underline;
+    outline: none;
+}
+.dialog-close {
+    display: inline;
+    /* text-align: right; */
+    cursor: pointer;
+    margin:0px;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    border: none;
+    background-color:transparent;
+    user-select: none;
+}
+#help-dialog {
+    padding: 20px;
+    border: 1px solid black;
+    border-radius: 10px;
+    max-width:60vw;
+    max-height: 80vh;
+    text-align: left;
+    --bm:16px;
+    --lm:10px;
+}
+@media (orientation: portrait) {
+  #help-dialog {
+    max-height: 70dvh;
+    max-width:70dvw;
+  }
+}
+#help-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.25);
+}
+p{
+    margin:0px;
+    margin-bottom:var(--bm);
+    margin-left:var(--lm);
+}
+.help-dialog-top-container{
+    position: relative;
+}
+#contact-heading{
+    scroll-margin-top: 10px;
+}
+.secthead{
+    text-align: center;
+    width: 100%;
+}
+@supports (width: stretch) {
+    .secthead {
+        width: stretch;
+    }
+}
+#feedback-link{
+    margin-left: var(--lm);
+}

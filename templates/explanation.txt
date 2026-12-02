@@ -1,0 +1,2 @@
+These links are broken.
+This is meant as a template and it will work once you run newpage.py
