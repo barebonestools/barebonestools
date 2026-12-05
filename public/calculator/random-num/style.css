@@ -38,6 +38,7 @@ body > *{
     text-decoration: none;
     cursor: pointer;
     font-size: 1em;
+    backdrop-filter: blur(1px);
 }
 input {
     display: flex;
@@ -48,6 +49,7 @@ input {
     border-radius: 5px;
     font-family: "fredoka", sans-serif;
     font-size:1.2em;
+    border-style: solid;
 }
 label {
     margin-bottom: 12px; /* Added for spacing between label and input */
@@ -73,6 +75,7 @@ h1#title{
     padding:10px 20px;
     font-family: "fredoka", sans-serif;
     cursor: pointer;
+    backdrop-filter: blur(1px);
 }
 #result{
     max-width:80vw;
@@ -81,13 +84,14 @@ h1#title{
     padding:10px;
     border-width: 1.6px;
     display:none;
+    backdrop-filter: blur(1px);
 }
 .show{
     display:block !important;
 }
 @media(hover:hover){
     .toggle-off:hover{
-    background-color: white !important;
+    background-color: transparent !important;
     color:black !important;
     transition: all 300ms;
     }
@@ -101,7 +105,7 @@ h1#title{
     }
 }
 .toggle-on, .toggle-off:active,.toggle-off:focus-visible, input{
-    background-color: white !important;
+    background-color: transparent !important;
     color:black !important;
     transition: all 300ms;
 }
@@ -134,25 +138,30 @@ a :not(#help-dialog > *){
     text-decoration: underline;
     outline: none;
 }
-.navbar .material-symbols-rounded,
+/* .navbar .material-symbols-rounded,
 .navbar span,
 .navbar .navlink {
     vertical-align: middle;
     line-height: 1;
-}
+} */
 .navbar{
     font-size: small;
     color: gray;
-    margin-bottom: 20px;
+    position:absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    backdrop-filter: blur(1px);
+    background-color: rgba(255, 255, 255, 0.28);
 }
-.navlink:focus-visible{
+/* .navlink:focus-visible{
     font-variation-settings: 'FILL' 1;
 }
 .navlink{    
     transition: font-variation-settings 150ms;
     font-variation-settings: 'FILL' 0;
 }
-
+ */
 #help-dialog {
     padding: 20px;
     border: 1px solid black;
@@ -189,16 +198,19 @@ _______________________ */
     top: 50%;
     transform: translateY(-50%);
     border-radius: 50%;
+    border: none;
+    background-color:transparent;
+    user-select: none;
 }
-#help-dialog-heading{
+#faq-heading{
     text-align: center;
     margin:auto;
 }
 
-button{
+/* button{
     border: none;
     background-color:transparent;
-}
+} */
 h3{
     font-size:1rem;
     text-align:left;
@@ -220,7 +232,7 @@ p{
     margin-bottom:var(--bm);
     margin-left:var(--lm);
 }
-.help-dialog-heading-wrapper{
+.help-dialog-top-container{
     position: relative;
 }
 .secthead{
@@ -238,6 +250,36 @@ p{
 h1, h2, h3 {
     font-weight:500;
 }
-contact-heading{
+#contact-heading{
     scroll-margin-top: 10px;
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: white;
+  position: relative;
+  padding-top:11vh;
+  box-sizing: border-box;
+  padding-bottom: 70px;
+}
+h1{
+  margin:auto;
+  text-align:center;
+}
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  /* Wireframe Grid */
+  background-image: 
+    linear-gradient(to right, rgb(203,203,203) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(203, 203, 203) 1px, transparent 1px);
+  background-size: 40px 40px;
+
+  /* Edge Fade Mask */
+  -webkit-mask-image: linear-gradient(to top, white , 80px, transparent 50%);
+  mask-image: linear-gradient(to top, white , 80px, transparent 50%);
 }
